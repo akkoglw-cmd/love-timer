@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>阿福 ❤️ 莹莹：时光足迹</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://p1.ssl.qhimg.com/t01d017a42b100778f9.png') repeat;
+            opacity: 0.5;
+            animation: move-stars 50s linear infinite;
+        }
+
+        @keyframes move-stars {
+            from { background-position: 0 0; }
+            to { background-position: 10000px 5000px; }
+        }
+
+        .glass-card {
+            position: relative;
+            padding: 35px;
+            width: 440px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        h1 { font-size: 28px; color: #ff7675; margin-bottom: 20px; text-shadow: 0 0 10px rgba(255,118,117,0.5); }
+        
+        /* 纪念日提醒样式：增加心跳动画 */
+        #anniversary-alert {
+            min-height: 28px;
+            color: #ffeaa7;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255,234,167,0.8);
+            animation: heartBeat 2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .timer-display {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .pretty-container {
+            font-size: 16px;
+            color: #fab1a0;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            line-height: 1.6;
+        }
+        .pretty-val { font-size: 24px; color: #fff; font-weight: bold; display: block; margin-top: 5px;}
+
+        .total-container {
+            font-size: 14px;
+            line-height: 2.2;
+            opacity: 0.9;
+        }
+        .highlight { font-size: 26px; color: #fff; font-weight: bold; text-shadow: 0 0 8px #ff7675; }
+        .unit { font-size: 13px; margin-left: 6px; color: #fab1a0; letter-spacing: 1px;}
+
+        .footer-msg { font-size: 14px; opacity: 0.8; line-height: 1.8; }
+
+        .shooting-star {
+            position: absolute;
+            width: 150px; height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            animation: shoot 3s ease-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(100vw) translateY(0) rotate(-45deg); opacity: 1; }
+            100% { transform: translateX(-100vw) translateY(100vh) rotate(-45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="shooting-star" style="top: 15%; left: 85%; animation-delay: 0s;"></div>
+    <div class="shooting-star" style="top: 40%; left: 95%; animation-delay: 2s;"></div>
+
+    <div class="glass-card">
+        <h1>阿福 ❤️ 莹莹</h1>
+        
+        <div id="anniversary-alert"></div>
+
+        <div class="timer-display">
+            <div class="pretty-container">
+                我们已经相爱：
+                <span id="pretty-time" class="pretty-val">正在同步时间...</span>
+            </div>
+
+            <div class="total-container">
+                累计时光印记<br>
+                <span id="total-days" class="highlight">0</span><span class="unit">天</span><br>
+                <span id="total-hours" class="highlight">0</span><span class="unit">小时</span><br>
+                <span id="total-minutes" class="highlight">0</span><span class="unit">分钟</span><br>
+                <span id="total-seconds" class="highlight">0</span><span class="unit">秒</span>
+            </div>
+        </div>
+
+        <p class="footer-msg">
+            “世界很大，但我只想在你身边安家。<br>
+            未来的每一个万千秒，都要和你一起走。”
+        </p>
+    </div>
+
+    <script>
+        // 起始时间：2026年1月12日
+        const startDate = new Date('2026-01-12T00:00:00');
+        const startTime = startDate.getTime();
+
+        function updateTimer() {
+            const now = new Date();
+            const nowTime = now.getTime();
+            const diff = nowTime - startTime;
+
+            // 1. 累计总数计算
+            const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const totalHours = Math.floor(diff / (1000 * 60 * 60));
+            const totalMinutes = Math.floor(diff / (1000 * 60));
+            const totalSeconds = Math.floor(diff / 1000);
+
+            document.getElementById('total-days').innerText = totalDays.toLocaleString();
+            document.getElementById('total-hours').innerText = totalHours.toLocaleString();
+            document.getElementById('total-minutes').innerText = totalMinutes.toLocaleString();
+            document.getElementById('total-seconds').innerText = totalSeconds.toLocaleString();
+
+            // 2. 年月日复合计算逻辑
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+
+            if (days < 0) {
+                months--;
+                let lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            let prettyText = "";
+            if (years > 0) prettyText += years + "年 ";
+            if (months > 0 || years > 0) prettyText += months + "个月 ";
+            prettyText += days + "天";
+            document.getElementById('pretty-time').innerText = prettyText;
+
+            // 3. 纪念日检测逻辑（每月12号触发）
+            const alertBox = document.getElementById('anniversary-alert');
+            if (now.getDate() === 12) {
+                let totalMonths = years * 12 + months;
+                
+                // 判断是周年还是满月
+                if (totalMonths > 0 && totalMonths % 12 === 0) {
+                    let anniversaryYears = totalMonths / 12;
+                    alertBox.innerText = "❤️ 宝贝，这是我们相爱的第 " + anniversaryYears + " 周年纪念日 ❤️";
+                } else if (totalMonths > 0) {
+                    alertBox.innerText = "✨ 恭喜！今天是相爱的第 " + totalMonths + " 个月纪念日 ✨";
+                } else {
+                    alertBox.innerText = "今天是我们要一起出发的日子 ✨";
+                }
+            } else {
+                alertBox.innerText = ""; // 平时保持空白
+            }
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
